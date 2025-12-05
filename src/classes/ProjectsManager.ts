@@ -1,4 +1,5 @@
 //index.ts ->ProjectManager.ts->Project.ts
+import { text } from "stream/consumers";
 import { IProject, Project } from "./Project";
 //store all projects created in 1 place
 //display the project UI in the list
@@ -39,6 +40,7 @@ export class ProjectsManager {
             if(!projectsPage || !projectDetail) return;
             projectsPage.style.display = "none";
             projectDetail.style.display = "flex";
+            this.setDetailsPage(project);
         })
         //insert a DOM element inside another
         this.ui.append(project.ui);
@@ -53,6 +55,34 @@ export class ProjectsManager {
         return project;
     }
 
+    setDetailsPage(project: Project){
+        const detailsPage = document.getElementById("projects-details");
+        if(!detailsPage) return;
+        //find parent first, them use queryselecter
+        const name = detailsPage.querySelector("[data-project-info='name']")
+        if(name) name.textContent = project.name;
+        
+        const description = detailsPage.querySelector("[data-project-description='description']")
+        if(description) description.textContent = project.description;
+
+        const name2 = detailsPage.querySelector("[data-project-info2='name']")
+        if(name2) name2.textContent = project.name;
+        
+        const description2 = detailsPage.querySelector("[data-project-description2='description']")
+        if(description2) description2.textContent = project.description;
+
+        const status = detailsPage.querySelector("[data-project-status='status']")
+        if(status) status.textContent = project.status;
+
+        const cost = detailsPage.querySelector("[data-project-cost='cost']")
+        if(cost) cost.textContent = project.cost.toString();
+
+        const userRole = detailsPage.querySelector("[data-project-userRole='userRole']");
+        if(userRole) userRole.textContent = project.userRole;
+
+        const finishDate = detailsPage.querySelector("[data-project-finishDate='finishDate']")
+        if(finishDate) finishDate.textContent = project.finishDate.toLocaleDateString();
+    }
     getProjectByName(name:string){
         const project = this.list.find((project)=>project.name === name);
         return project;
