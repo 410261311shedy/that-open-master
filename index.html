@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet"  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside id="sidebar">
+        <img id="company-logo" src="./assets/company-logo.svg" alt="Construction Company">
+        <ul id="nav-buttons">
+            <li id="project-btn"><span class="material-symbols-outlined">apartment</span><p>Projects</p></li>
+            <li>User</li>
+        </ul>
+    </aside>
+    <main id="content">
+        <div class="page" id="projects-page" >
+            <dialog id="new-project-modal">
+            <form id="new-project-form" style="padding: 20px;">
+                <h2>New Project</h2>
+                <div class="input-list">
+                    <div class="form-field-container">
+                        <label class="label-css"><span class="material-symbols-outlined">apartment</span>Name</label>
+                        <input name="name" type="text">
+                        <p>TIP:Give it a short name.</p>
+                    </div>
+                    <div class="form-field-container">
+                        <label class="label-css"><span class="material-symbols-outlined">article</span>Description</label>
+                        <textarea name="description" cols="30" rows="5" placeholder="Give your project a nice description so people are jealous about it"></textarea>
+                    </div>
+                    <div class="form-field-container">
+                        <label class="label-css"><span class="material-symbols-outlined">account_circle</span>Role</label>
+                        <select name="userRole">
+                            <option>Architect</option>
+                            <option>Engineer</option>
+                            <option>Developer</option>
+                        </select>
+                    </div>
+                    <div class="form-field-container">
+                        <label class="label-css"><span class="material-symbols-outlined">not_listed_location</span>Status</label>
+                        <select name="status">
+                            <option>Pending</option>
+                            <option>Active</option>
+                            <option>Finished</option>
+                        </select>
+                    </div>
+                    <div class="form-field-container">
+                        <label for="finishDate" class="label-css"><span class="material-symbols-outlined">calendar_month</span>Finish Date</label>
+                        <input name="finishDate" type="date" value="">
+                    </div>
+                </div>
+                <div id="button-to-right">
+                    <button type="button" id="btn1">Cancel</button>
+                    <button type="submit" id="btn2">Accept</button>
+                </div>
+            </form>
+        </dialog>
+        <header>
+            <h2>Projects</h2>
+            <div style="display: flex; align-items: center; column-gap: 15px;">
+                <span id="import-projects-btn" class="material-symbols-outlined action-icon">upload</span>
+                <span id="export-projects-btn" class="material-symbols-outlined action-icon">download</span>
+                <button id = "new-project-btn"><span class="material-icons-round">add</span>New Project</button>
+            </div>
+        </header>
+            <div id="project-list">
+                <!-- this is the html element that holds the entire UI for a card -->
+                <div class="project-card">
+                    <div class="card-header">
+                        <p style="background-color: #ca8134; padding:10px; border-radius: 8px; aspect-ratio: 1;">HC</p>
+                        <div>
+                            <h5>Project Name</h5>
+                            <p>Project Description Goes Here...</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-property">
+                            <p style="color: #969696">Status</p>
+                            <p>Active</p>
+                        </div>
+                        <div class="card-property">
+                            <p style="color: #969696">Role</p>
+                            <p>Engineer</p>
+                        </div>
+                        <div class="card-property">
+                            <p style="color: #969696">Cost</p>
+                            <p>100</p>
+                        </div>
+                        <div class="card-property">
+                            <p style="color: #969696">Estimated Progress</p>
+                            <p>30%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page" id="projects-details" style="display: none;">
+            <header>
+                <div>
+                    <h2>Hospital Center</h2>
+                    <p style="color:#969696">Community hospital located at downtown</p>
+                </div>
+            </header>
+            <div class="main-page-content">
+                <div style="display: flex; flex-direction: column; row-gap: 30px;">
+                    <div class="dashboard-card" style="padding: 30px 0;" >
+                        <div style="display: flex;justify-content: space-between; align-items: center; padding:0 30px; margin-bottom: 30px;">
+                            <p style="background-color: #ca8134; border-radius: 100%; aspect-ratio: 1; padding: 12px; font-size: 20px; "> HC</p>
+                            <button class="btn-secondary"><p style="width: 100%;">Edit</p></button>
+                        </div>
+                        <div style="padding: 0 30px;">
+                            <div>
+                                <h5>Hospital Center</h5>
+                                <p>Community hospital located at downtown</p>
+                            </div>
+                            <div style="display: flex; column-gap: 20px; padding:30px 0; justify-content: space-between;">
+                                <div>
+                                    <p style="color: #969696;font-size: var(--font-sm);">Status</p>
+                                    <p>Active</p>
+                                </div>
+                                <div>
+                                    <p style="color: #969696;font-size: var(--font-sm);">Cost</p>
+                                    <p>$ 2000</p>
+                                </div>
+                                <div>
+                                    <p style="color: #969696;font-size: var(--font-sm);">Role</p>
+                                    <p>Engineer</p>
+                                </div>
+                                <div>
+                                    <p style="color: #969696;font-size: var(--font-sm);">Finish Date</p>
+                                    <p>2025/12/3</p>
+                                </div>
+                            </div>
+                                <div style="background-color: #404040; border-radius: 9999px; overflow: auto;">
+                                <div style="width: 80%; background-color: green; padding: 4px 0; text-align: center;">80%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card" style="flex-grow: 1;">
+                        <div style="padding: 20px 30px;display: flex; align-items: center;justify-content: space-between; ">
+                            <h4>To-Do</h4>
+                            <div style="display: flex; align-items: center; justify-content: end; column-gap: 20px;">       
+                                <div style="display:flex; align-items: center; column-gap: 10px;">
+                                    <span class="material-symbols-outlined">search</span>
+                                    <input type="text" placeholder="Search To-Do's by name" style="width: 100%;">
+                                </div>
+                                <span class="material-symbols-outlined">add</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; padding: 10px 30px; row-gap: 20px;">
+                            <div class="todo-item">
+                                <div style="display: flex;align-items: center;justify-content: space-between;">
+                                    <div style="display: flex; column-gap: 15px; align-items: center;">
+                                        <span class="material-symbols-outlined" style="padding:10px; background-color:#686868;border-radius: 10px; ">construction</span>
+                                        <p>Make anything here as you want, even something longer.</p>
+                                    </div>
+                                    <p style="text-wrap: nowrap; margin-left: 10px;">Fri,20 sep</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="viewer-container" class="dashboard-card">ifc-viewer</div>
+            </div>
+        </div>
+    </main>
+    <!--    cuz we're using import export statement-->
+    <script type="module" src="./src/index.ts"></script>
+    <!-- since we're using vite, it will convert ts file to js file for us -->
+</body>
+</html>
